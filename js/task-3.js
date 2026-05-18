@@ -1,42 +1,16 @@
-class StringBuilder {
-  // 1. Оголошуємо приватну властивість value
-  #value;
+// Знаходимо обидва елементи в DOM
+const nameInput = document.querySelector('#name-input');
+const nameOutput = document.querySelector('#name-output');
 
-  // 2. Конструктор приймає початковий рядок
-  constructor(initialValue) {
-    this.#value = initialValue;
+// Додаємо слухач події 'input'
+nameInput.addEventListener('input', event => {
+  // Отримуємо значення, обрізаючи пробіли по краях
+  const trimmedValue = event.currentTarget.value.trim();
+
+  // Перевіряємо, чи інпут не порожній
+  if (trimmedValue === '') {
+    nameOutput.textContent = 'Anonymous';
+  } else {
+    nameOutput.textContent = trimmedValue;
   }
-
-  // 3. Метод повертає поточне значення приватної властивості value
-  getValue() {
-    return this.#value;
-  }
-
-  // 4. Метод додає рядок str у кінець
-  padEnd(str) {
-    this.#value += str;
-  }
-
-  // 5. Метод додає рядок str на початок
-  padStart(str) {
-    this.#value = str + this.#value;
-  }
-
-  // 6. Метод додає рядок str і на початок, і в кінець
-  padBoth(str) {
-    this.#value = str + this.#value + str;
-  }
-}
-
-// Код для перевірки
-const builder = new StringBuilder('.');
-console.log(builder.getValue()); // "."
-
-builder.padStart('^');
-console.log(builder.getValue()); // "^."
-
-builder.padEnd('^');
-console.log(builder.getValue()); // "^.^"
-
-builder.padBoth('=');
-console.log(builder.getValue()); // "=^.^="
+});
